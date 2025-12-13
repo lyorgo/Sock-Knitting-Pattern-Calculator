@@ -483,7 +483,7 @@ public abstract class InstructionPanel extends JPanel{
             double perRowFromTaken = (double)(takenUp)/eighthCirc;
 
 
-            //setTitleLbl("Heel:");
+            setTitleLbl("Heel triangles:");
             setNoteLbl("Note: Press space to mark the next point done, and back button to undo the previous point");
             ArrayList<String> mainPoints = new ArrayList<>();
 
