@@ -11,16 +11,19 @@ import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.plaf.FontUIResource;
+import javax.swing.text.StyleContext;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import static org.Util.*;
 
-public abstract class InputPanel extends JPanel{
+public abstract class InputPanel extends JPanel {
 
     private final MainFrame mainFrame;
     private JPanel contentPane;
@@ -48,9 +51,9 @@ public abstract class InputPanel extends JPanel{
     private JLabel eNumLbl;
     private JLabel eNumUnit;
 
-    private static final Color txtErrorColor  = new Color(245, 125, 140, 255);
+    private static final Color txtErrorColor = new Color(245, 125, 140, 255);
     private static final Color txtOkColor = new Color(255, 255, 255, 255);
-    
+
     private static final String parent = "parent";
     private static final String nameInSvg = "nameInSvg";
     private static final String dataType = "dataType";
@@ -100,12 +103,12 @@ public abstract class InputPanel extends JPanel{
             updateFont(cNumUnit, textSize);
             updateFont(dNumUnit, textSize);
             updateFont(eNumUnit, textSize);
-            updateFont(titleLabel, textSize*1.2);
+            updateFont(titleLabel, textSize * 1.2);
             updateFont(nextButton, textSize);
             updateFont(backButton, textSize);
 
-            int pad1 = (int)Math.round(textSize*1.5);
-            int pad2 = (int)Math.round(textSize*0.3);
+            int pad1 = (int) Math.round(textSize * 1.5);
+            int pad2 = (int) Math.round(textSize * 0.3);
             contentPane.setBorder(new EmptyBorder(pad1, pad1, pad1, pad1));
             textFieldsPanel.setBorder(new EmptyBorder(pad2, pad2, pad2, pad2));
 
@@ -124,12 +127,12 @@ public abstract class InputPanel extends JPanel{
                 d_number.setTextContent("");
 
                 ArrayList<Double> data = loadData();
-                if (data != null && data.size()>=5) {
-                    setData(data.get(0), aNum,a_number);
-                    setData(data.get(1), bNum,b_number);
-                    setData(data.get(2), cNum,c_number);
-                    setData(data.get(3), dNum,d_number);
-                    eNum.setText(data.get(4).toString().replaceAll("\\.",","));
+                if (data != null && data.size() >= 5) {
+                    setData(data.get(0), aNum, a_number);
+                    setData(data.get(1), bNum, b_number);
+                    setData(data.get(2), cNum, c_number);
+                    setData(data.get(3), dNum, d_number);
+                    eNum.setText(data.get(4).toString().replaceAll("\\.", ","));
                 }
 
                 JSVGCanvas canvas = new JSVGCanvas();
@@ -139,12 +142,12 @@ public abstract class InputPanel extends JPanel{
                 final SVGLength width = rootElement.getWidth().getBaseVal();
                 final SVGLength height = rootElement.getHeight().getBaseVal();
                 int imageHeight = 280;
-                int imageWidth = (int)Math.ceil(width.getValue() *imageHeight/height.getValue());
+                int imageWidth = (int) Math.ceil(width.getValue() * imageHeight / height.getValue());
 
                 rightPanel.setMinimumSize(new Dimension(imageWidth, imageHeight));
                 canvas.setSVGDocument(svgDoc);
 
-            } catch ( IOException e) {
+            } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -183,6 +186,7 @@ public abstract class InputPanel extends JPanel{
         dNumUnit.setText(d);
         eNumUnit.setText(e);
     }
+
     public void hideLastTextField() {
         eNum.setVisible(false);
         eNumLbl.setVisible(false);
@@ -204,31 +208,158 @@ public abstract class InputPanel extends JPanel{
 
     /**
      * Set the TextFields and svg element values
-     * @param data - the new data to be set to
-     * @param num- JTextField element whose value to change
+     *
+     * @param data     - the new data to be set to
+     * @param num      - JTextField element whose value to change
      * @param x_number - svg element whose value to change
      */
-    private void setData(double data, JTextField num, Element x_number){
+    private void setData(double data, JTextField num, Element x_number) {
         String type = num.getDocument().getProperty(dataType).toString();
         if (type.equals(strInt)) {
             int d = (int) data;
             num.setText(String.valueOf(d));
             x_number.setTextContent("= " + d);
-        }
-        else if (type.equals(strDouble)) {
-            num.setText(String.valueOf(data).replaceAll("\\.",","));
-            x_number.setTextContent("= " + String.valueOf(data).replaceAll("\\.",","));
+        } else if (type.equals(strDouble)) {
+            num.setText(String.valueOf(data).replaceAll("\\.", ","));
+            x_number.setTextContent("= " + String.valueOf(data).replaceAll("\\.", ","));
         }
     }
 
+    {
+// GUI initializer generated by IntelliJ IDEA GUI Designer
+// >>> IMPORTANT!! <<<
+// DO NOT EDIT OR ADD ANY CODE HERE!
+        $$$setupUI$$$();
+    }
 
+    /**
+     * Method generated by IntelliJ IDEA GUI Designer
+     * >>> IMPORTANT!! <<<
+     * DO NOT edit this method OR call it in your code!
+     *
+     * @noinspection ALL
+     */
+    private void $$$setupUI$$$() {
+        contentPane = new JPanel();
+        contentPane.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 3, new Insets(0, 0, 0, 0), 50, -1));
+        Font contentPaneFont = this.$$$getFont$$$(null, -1, 20, contentPane.getFont());
+        if (contentPaneFont != null) contentPane.setFont(contentPaneFont);
+        leftPanel = new JPanel();
+        leftPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(4, 1, new Insets(0, 0, 0, 0), -1, -1));
+        contentPane.add(leftPanel, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_BOTH, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
+        navPanel = new JPanel();
+        navPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(1, 2, new Insets(0, 0, 0, 0), -1, -1));
+        leftPanel.add(navPanel, new com.intellij.uiDesigner.core.GridConstraints(3, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_SOUTH, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
+        final JPanel panel1 = new JPanel();
+        panel1.setLayout(new BorderLayout(0, 0));
+        navPanel.add(panel1, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_BOTH, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
+        backButton = new JButton();
+        backButton.setText("Back");
+        panel1.add(backButton, BorderLayout.CENTER);
+        final JPanel panel2 = new JPanel();
+        panel2.setLayout(new BorderLayout(0, 0));
+        navPanel.add(panel2, new com.intellij.uiDesigner.core.GridConstraints(0, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_BOTH, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
+        nextButton = new JButton();
+        nextButton.setText("Next");
+        panel2.add(nextButton, BorderLayout.CENTER);
+        textFieldsPanel = new JPanel();
+        textFieldsPanel.setLayout(new com.intellij.uiDesigner.core.GridLayoutManager(5, 3, new Insets(0, 0, 0, 0), 10, 10));
+        textFieldsPanel.setAlignmentX(0.5f);
+        textFieldsPanel.setAlignmentY(0.5f);
+        textFieldsPanel.setMinimumSize(new Dimension(300, 172));
+        leftPanel.add(textFieldsPanel, new com.intellij.uiDesigner.core.GridConstraints(2, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 2, false));
+        aNum = new JTextField();
+        textFieldsPanel.add(aNum, new com.intellij.uiDesigner.core.GridConstraints(0, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(80, -1), null, 0, false));
+        bNum = new JTextField();
+        textFieldsPanel.add(bNum, new com.intellij.uiDesigner.core.GridConstraints(1, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(80, -1), null, 0, false));
+        cNum = new JTextField();
+        cNum.setText("");
+        textFieldsPanel.add(cNum, new com.intellij.uiDesigner.core.GridConstraints(2, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(80, -1), null, 0, false));
+        dNum = new JTextField();
+        textFieldsPanel.add(dNum, new com.intellij.uiDesigner.core.GridConstraints(3, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(80, -1), null, 0, false));
+        bNumLbl = new JLabel();
+        bNumLbl.setText("Circumference b");
+        textFieldsPanel.add(bNumLbl, new com.intellij.uiDesigner.core.GridConstraints(1, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        cNumLbl = new JLabel();
+        cNumLbl.setText("Length c");
+        textFieldsPanel.add(cNumLbl, new com.intellij.uiDesigner.core.GridConstraints(2, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        dNumLbl = new JLabel();
+        dNumLbl.setText("Length d");
+        textFieldsPanel.add(dNumLbl, new com.intellij.uiDesigner.core.GridConstraints(3, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        aNumUnit = new JLabel();
+        aNumUnit.setText("cm");
+        textFieldsPanel.add(aNumUnit, new com.intellij.uiDesigner.core.GridConstraints(0, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        bNumUnit = new JLabel();
+        bNumUnit.setText("cm");
+        textFieldsPanel.add(bNumUnit, new com.intellij.uiDesigner.core.GridConstraints(1, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        cNumUnit = new JLabel();
+        cNumUnit.setText("cm");
+        textFieldsPanel.add(cNumUnit, new com.intellij.uiDesigner.core.GridConstraints(2, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        dNumUnit = new JLabel();
+        dNumUnit.setText("cm");
+        textFieldsPanel.add(dNumUnit, new com.intellij.uiDesigner.core.GridConstraints(3, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        aNumLbl = new JLabel();
+        aNumLbl.setText("Circumference a");
+        textFieldsPanel.add(aNumLbl, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        eNumLbl = new JLabel();
+        eNumLbl.setText("Label");
+        textFieldsPanel.add(eNumLbl, new com.intellij.uiDesigner.core.GridConstraints(4, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        eNum = new JTextField();
+        textFieldsPanel.add(eNum, new com.intellij.uiDesigner.core.GridConstraints(4, 1, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_HORIZONTAL, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_WANT_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, new Dimension(150, -1), null, 0, false));
+        eNumUnit = new JLabel();
+        eNumUnit.setText("Label");
+        textFieldsPanel.add(eNumUnit, new com.intellij.uiDesigner.core.GridConstraints(4, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        titleLabel = new JLabel();
+        titleLabel.setText("Foot Measurements:");
+        leftPanel.add(titleLabel, new com.intellij.uiDesigner.core.GridConstraints(0, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        noteLabel = new JLabel();
+        noteLabel.setText("");
+        leftPanel.add(noteLabel, new com.intellij.uiDesigner.core.GridConstraints(1, 0, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_WEST, com.intellij.uiDesigner.core.GridConstraints.FILL_NONE, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_FIXED, null, null, null, 0, false));
+        rightPanel = new JPanel();
+        rightPanel.setLayout(new BorderLayout(0, 0));
+        Font rightPanelFont = this.$$$getFont$$$(null, -1, 20, rightPanel.getFont());
+        if (rightPanelFont != null) rightPanel.setFont(rightPanelFont);
+        contentPane.add(rightPanel, new com.intellij.uiDesigner.core.GridConstraints(0, 2, 1, 1, com.intellij.uiDesigner.core.GridConstraints.ANCHOR_CENTER, com.intellij.uiDesigner.core.GridConstraints.FILL_BOTH, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_SHRINK | com.intellij.uiDesigner.core.GridConstraints.SIZEPOLICY_CAN_GROW, null, null, null, 0, false));
+        bNumLbl.setLabelFor(bNum);
+        cNumLbl.setLabelFor(cNum);
+        dNumLbl.setLabelFor(dNum);
+        aNumLbl.setLabelFor(aNum);
+    }
 
+    /**
+     * @noinspection ALL
+     */
+    private Font $$$getFont$$$(String fontName, int style, int size, Font currentFont) {
+        if (currentFont == null) return null;
+        String resultName;
+        if (fontName == null) {
+            resultName = currentFont.getName();
+        } else {
+            Font testFont = new Font(fontName, Font.PLAIN, 10);
+            if (testFont.canDisplay('a') && testFont.canDisplay('1')) {
+                resultName = fontName;
+            } else {
+                resultName = currentFont.getName();
+            }
+        }
+        Font font = new Font(resultName, style >= 0 ? style : currentFont.getStyle(), size >= 0 ? size : currentFont.getSize());
+        boolean isMac = System.getProperty("os.name", "").toLowerCase(Locale.ENGLISH).startsWith("mac");
+        Font fontWithFallback = isMac ? new Font(font.getFamily(), font.getStyle(), font.getSize()) : new StyleContext().getFont(font.getFamily(), font.getStyle(), font.getSize());
+        return fontWithFallback instanceof FontUIResource ? fontWithFallback : new FontUIResource(fontWithFallback);
+    }
+
+    /**
+     * @noinspection ALL
+     */
+    public JComponent $$$getRootComponent$$$() {
+        return contentPane;
+    }
 
 
     private class BtnNextListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent evt) {
-            ArrayList<Boolean> errored =  new ArrayList<>();
+            ArrayList<Boolean> errored = new ArrayList<>();
             errored.add(validateNumField(aNum));
             errored.add(validateNumField(bNum));
             errored.add(validateNumField(cNum));
@@ -238,11 +369,9 @@ public abstract class InputPanel extends JPanel{
             errored.add(validateFootPanel());
             errored.add(validatePatchPanel());
 
-            if(errored.contains(true)) {
+            if (errored.contains(true)) {
                 textFieldsPanel.repaint();
-            }
-
-            else{
+            } else {
                 double[] data = readAllData();
                 sendData(data);
                 saveData(data);
@@ -250,6 +379,7 @@ public abstract class InputPanel extends JPanel{
             }
         }
     }
+
     private class BtnPrevListener implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent evt) {
@@ -260,15 +390,14 @@ public abstract class InputPanel extends JPanel{
     /**
      * Send input data to MainFrame to be used in other panels
      */
-    private void sendData(double[] data){
+    private void sendData(double[] data) {
         if (this.getClass().equals(FootPanel.class)) {
             //double[] data = readAllData();
             mainFrame.setFootMeasures(data[0], data[1], data[2], data[3]);
-        }
-        else if (this.getClass().equals(PatchPanel.class)) {
+        } else if (this.getClass().equals(PatchPanel.class)) {
             //double[] data = readAllData();
             mainFrame.setPatchMeasures(data[0], data[2]);
-            mainFrame.setPatchCounts((int)data[1], (int)data[3]);
+            mainFrame.setPatchCounts((int) data[1], (int) data[3]);
             mainFrame.setStretchiness(data[4]);
         }
     }
@@ -291,7 +420,9 @@ public abstract class InputPanel extends JPanel{
         } catch (IOException e) {
             throw new RuntimeException(e);
         } finally {
-            if (writer != null) {writer.close();}
+            if (writer != null) {
+                writer.close();
+            }
         }
     }
 
@@ -322,14 +453,14 @@ public abstract class InputPanel extends JPanel{
         return null;
     }
 
-    private double[] readAllData(){
+    private double[] readAllData() {
         return new double[]{readData(aNum), readData(bNum), readData(cNum), readData(dNum), readData(eNum)};
     }
 
     /**
      * read the value in the given TextFields
      */
-    private static double readData(JTextField a){
+    private static double readData(JTextField a) {
         String type = (String) a.getDocument().getProperty(dataType);
 
         double d = -1;
@@ -340,35 +471,36 @@ public abstract class InputPanel extends JPanel{
             if (type.equals(strInt)) {
                 d = parseInt(a.getText());
             }
-        } catch (NumberFormatException ignored) {}
+        } catch (NumberFormatException ignored) {
+        }
         return d;
     }
 
     /**
      * checks the validity and changes the color of the given TextFields
      */
-    boolean validateNumField(JTextField numField){
+    boolean validateNumField(JTextField numField) {
         double d = readData(numField);
-        if (d < 0){
+        if (d < 0) {
             numField.setBackground(txtErrorColor);
             return true;
         }
-        if (d == 0 && !numField.equals(eNum)){ //eNum is the only TextFields that can be 0
+        if (d == 0 && !numField.equals(eNum)) { //eNum is the only TextFields that can be 0
             numField.setBackground(txtErrorColor);
             return true;
         }
-        if (this.getClass().equals(FootPanel.class) && !numField.equals(eNum)){
-            if ((d < 1) || (d > 600)){ //6 m should be enough for any sock measure
+        if (this.getClass().equals(FootPanel.class) && !numField.equals(eNum)) {
+            if ((d < 1) || (d > 600)) { //6 m should be enough for any sock measure
                 numField.setBackground(txtErrorColor);
                 return true;
             }
         }
-        if (this.getClass().equals(PatchPanel.class) && !numField.equals(eNum)){
-            if (numField.getDocument().getProperty(dataType).equals(strDouble) && ((d <= 2) || (d > 100))){ // test patch should be about 10 cm
+        if (this.getClass().equals(PatchPanel.class) && !numField.equals(eNum)) {
+            if (numField.getDocument().getProperty(dataType).equals(strDouble) && ((d <= 2) || (d > 100))) { // test patch should be about 10 cm
                 numField.setBackground(txtErrorColor);
                 return true;
             }
-            if (numField.getDocument().getProperty(dataType).equals(strInt) && (d <= 5)){ // test patch should be about 10
+            if (numField.getDocument().getProperty(dataType).equals(strInt) && (d <= 5)) { // test patch should be about 10
                 numField.setBackground(txtErrorColor);
                 return true;
             }
@@ -378,8 +510,7 @@ public abstract class InputPanel extends JPanel{
         numField.setBackground(txtOkColor);
         if (numField.getDocument().getProperty(nameInSvg) != null) {
             System.out.println(numField.getDocument().getProperty(nameInSvg).toString() + ": " + d);
-        }
-        else {
+        } else {
             System.out.println("e: " + d);
         }
         return false;
@@ -389,19 +520,19 @@ public abstract class InputPanel extends JPanel{
     /**
      * validates the input value relations in PatchPanel and opens a dialogue with an error message when the relations are unsuitable
      */
-    private boolean validatePatchPanel(){
+    private boolean validatePatchPanel() {
         if (!this.getClass().equals(PatchPanel.class)) return false;
         double a = readData(aNum);
         double b = readData(bNum);
         double c = readData(cNum);
         double d = readData(dNum);
 
-        if  ((d/c > 20)|| (b/a > 20)){ //more than 20 stitches per cm is too fine to do by hand
+        if ((d / c > 20) || (b / a > 20)) { //more than 20 stitches per cm is too fine to do by hand
             showErrorDialogue("Maximum density is 20 stitches per cm");
             return true;
         }
-        double ratio = d*a/(c*b);
-        if (ratio > 1){
+        double ratio = d * a / (c * b);
+        if (ratio > 1) {
             showErrorDialogue("One stitches height can be at most its width");
             return true;
         }
@@ -411,22 +542,22 @@ public abstract class InputPanel extends JPanel{
     /**
      * validates the input value relations in FootPanel and opens a dialogue with an error message when the relations are unsuitable
      */
-    private boolean validateFootPanel(){
+    private boolean validateFootPanel() {
         if (!this.getClass().equals(FootPanel.class)) return false;
 
-        if (Calculator.validateFootMeasures(readData(aNum), readData(bNum), readData(cNum), readData(dNum))){
+        if (Calculator.validateFootMeasures(readData(aNum), readData(bNum), readData(cNum), readData(dNum))) {
             showErrorDialogue("Pattern not suitable for the given measurements");
             return true;
         }
         return false;
     }
 
-    private void showErrorDialogue(String errorMsg){
+    private void showErrorDialogue(String errorMsg) {
         JDialog dialog = new JDialog(mainFrame, "Error");
         dialog.setLayout(new BorderLayout());
         double font = mainFrame.getFontSize();
         JLabel error = new JLabel(errorMsg);
-        int padding = (int)Math.round(font/2);
+        int padding = (int) Math.round(font / 2);
         error.setBorder(new EmptyBorder(padding, padding, padding, padding));
         updateFont(error, font);
         dialog.add(error, BorderLayout.CENTER);
@@ -439,7 +570,7 @@ public abstract class InputPanel extends JPanel{
 
 
     private class TextChangeListener implements DocumentListener {
-        void update(DocumentEvent e){
+        void update(DocumentEvent e) {
             JTextField textField = (JTextField) e.getDocument().getProperty(parent);
             String name = (String) e.getDocument().getProperty(nameInSvg);
             String type = (String) e.getDocument().getProperty(dataType);
@@ -451,11 +582,13 @@ public abstract class InputPanel extends JPanel{
             //System.out.println("insertUpdate");
             update(e);
         }
+
         @Override
         public void removeUpdate(DocumentEvent e) {
             //System.out.println("removeUpdate");
             update(e);
         }
+
         @Override
         public void changedUpdate(DocumentEvent e) {
             //System.out.println("changedUpdate");
@@ -466,14 +599,15 @@ public abstract class InputPanel extends JPanel{
 
     /**
      * Updates the svg element by the ID elementID to the value of JTextField numField
+     *
      * @param type either "double" or "int", depending on the data type
      */
     //public SVGContext clone1 = null;
     //StyleMap clone2 = null;
-    private void updateImage(String elementID, JTextField numField, String type){
+    private void updateImage(String elementID, JTextField numField, String type) {
 
         String newVal = "";
-        try{
+        try {
             if (type.equals(strDouble)) {
                 double val = parseDouble(numField.getText());
                 newVal = "= " + String.format("%.1f", val) + " " + strCm;
@@ -482,16 +616,17 @@ public abstract class InputPanel extends JPanel{
                 int val = Integer.parseInt(numField.getText());
                 newVal = "= " + val + " " + strStitches;
             }
-        }
-        catch(NumberFormatException ignored){
+        } catch (NumberFormatException ignored) {
         }
         Element a_number = svgDoc.getElementById(elementID);
         if (a_number == null) return;
-        if (a_number.getTextContent().equals(newVal)){return;}
+        if (a_number.getTextContent().equals(newVal)) {
+            return;
+        }
 
-        SVGOMTextElement num = (SVGOMTextElement)a_number;
+        SVGOMTextElement num = (SVGOMTextElement) a_number;
 
-        if (num.getComputedStyleMap((String) null) == null || num.getComputedStyleMap((String) null).getValue(12) == null){
+        if (num.getComputedStyleMap((String) null) == null || num.getComputedStyleMap((String) null).getValue(12) == null) {
             //num.setComputedStyleMap((String) null, clone2);
             //System.out.println("num.getComputedStyleMap((String) null): " + num.getComputedStyleMap((String) null).getValue(12));
             System.out.println("Batik error");
@@ -513,10 +648,10 @@ public abstract class InputPanel extends JPanel{
     }
 
 
-    public static class FootPanel extends InputPanel{
+    public static class FootPanel extends InputPanel {
 
         public FootPanel(MainFrame parentFrame) {
-            super("foot.svg", parentFrame, strDouble, strDouble, strDouble, strDouble,  strDouble);
+            super("foot.svg", parentFrame, strDouble, strDouble, strDouble, strDouble, strDouble);
             setTitleLbl("Foot Measurements:");
             setNoteLbl("Note: measure how you plan to wear (with another pair of socks on)");
             setLabels("Circumference a:", "Circumference b:", "Length c:", "Length d:", "");
@@ -532,11 +667,11 @@ public abstract class InputPanel extends JPanel{
 
     }
 
-    public static class PatchPanel extends InputPanel{
+    public static class PatchPanel extends InputPanel {
 
 
         public PatchPanel(MainFrame parentFrame) {
-            super("test_patch_square.svg",  parentFrame, strDouble, strInt, strDouble, strInt, strDouble);
+            super("test_patch_square.svg", parentFrame, strDouble, strInt, strDouble, strInt, strDouble);
             setTitleLbl("Test Patch Measures:");
             setNoteLbl("Note: knit a test patch of size about 10 times 10 cm");
             setLabels("Height a:", "Height count b:", "Width c:", "Width count d:", "Stretch");
